@@ -106,6 +106,35 @@ The provided callable must return the service to be passed to the ``DependencyFa
 The callable will receive as first argument the ``DependencyFactory`` itself,
 allowing you to fetch other dependencies from the factory while instantiating your custom dependencies.
 
+Using a Custom Migration Finder
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To change how Doctrine finds migration classes in the directories listed in
+``migrations_paths``, implement ``Doctrine\Migrations\Finder\MigrationFinder``
+and register your implementation as a Symfony service. Map the interface to
+the service ID in ``doctrine_migrations.services``:
+
+.. code-block:: yaml
+
+    # config/packages/doctrine_migrations.yaml
+    doctrine_migrations:
+        services:
+            'Doctrine\Migrations\Finder\MigrationFinder': 'App\Finder\CustomMigrationFinder'
+
+Use the service ID without an ``@`` prefix. If you need the ``DependencyFactory``
+to build the finder, use ``factories`` instead:
+
+.. code-block:: yaml
+
+    # config/packages/doctrine_migrations.yaml
+    doctrine_migrations:
+        factories:
+            'Doctrine\Migrations\Finder\MigrationFinder': 'App\Finder\CustomMigrationFinderFactory'
+
+Register ``App\Finder\CustomMigrationFinderFactory`` as a callable Symfony service.
+Its ``__invoke()`` method receives a ``Doctrine\Migrations\DependencyFactory``
+and must return a ``MigrationFinder`` instance.
+
 Usage
 -----
 
