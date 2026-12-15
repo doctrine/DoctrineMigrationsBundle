@@ -267,7 +267,7 @@ the ``doctrine_migrations.migration`` tag:
         # config/services.yaml
 
         services:
-            DoctrineMigrations\Version20180605025653:
+            App\Migrations\Version20180605025653:
                 tags: [ 'doctrine_migrations.migration' ]
                 arguments:
                     $myService: '@App\Services\MyService'
@@ -283,7 +283,7 @@ if needed:
         # config/services.yaml
 
         services:
-            DoctrineMigrations\Version20180605025653:
+            App\Migrations\Version20180605025653:
                 tags: [ 'doctrine_migrations.migration' ]
                 arguments:
                     - '@doctrine.migrations.connection'
@@ -300,8 +300,9 @@ Then override the constructor in your migration class and add your dependencies:
     namespace App\Migrations;
 
     use App\Services\MyService;
-    use Doctrine\DBAL\Schema\Schema;
+    use Doctrine\DBAL\Connection;
     use Doctrine\Migrations\AbstractMigration;
+    use Psr\Log\LoggerInterface;
 
     final class Version20180605025653 extends AbstractMigration
     {
