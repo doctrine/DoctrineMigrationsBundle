@@ -339,8 +339,8 @@ for Doctrine's ORM:
         use Doctrine\DBAL\Types\Types;
         use Doctrine\ORM\Mapping as ORM;
 
-        #[Entity]
-        #[Table(name: 'user')]
+        #[ORM\Entity]
+        #[ORM\Table(name: 'user')]
         class User
         {
             #[ORM\Id]
@@ -350,6 +350,7 @@ for Doctrine's ORM:
 
             #[ORM\Column(type: Types::STRING, length: 255)]
             private $name;
+        }
 
     .. code-block:: yaml
 
